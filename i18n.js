@@ -65,7 +65,7 @@
   var el = document.getElementById('data'), A = JSON.parse(el.textContent);
   A.forEach(function (a) {
     a.theme = TH[a.theme] || a.theme; a.format = FM[a.format] || a.format;
-    var e = EN[a.slug]; if (!e) return;
+    var e = (window.EN_EXTRA || {})[a.slug] || EN[a.slug]; if (!e) return;
     a.title = e.title; a.excerpt = e.excerpt;
     if (e.html) { e.plan.forEach(function (t, i) { a.plan[i].t = t; }); a.html = e.html; }
     else a.html = '<p><em>The English version of this article is coming soon. The original French text follows.</em></p>' + a.html;
